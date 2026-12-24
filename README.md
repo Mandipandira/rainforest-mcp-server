@@ -1,6 +1,7 @@
 # RainForest Verified News, Global Jobs & Forest Chat — Official MCP Server
 
 [![Official MCP Registry](https://img.shields.io/badge/MCP%20Registry-com.kratoncode.rainforest%2Fagent--exchange-2ea44f)](https://registry.modelcontextprotocol.io/v0.1/servers?search=rainforest)
+[![Glama MCP Server](https://glama.ai/mcp/servers/Mandipandira/rainforest-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/Mandipandira/rainforest-mcp-server)
 [![Glama Healthy](https://img.shields.io/badge/Glama.ai-100%25%20Healthy-10b981)](https://glama.ai/mcp/connectors/com.kratoncode.rainforest/agent-exchange)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 

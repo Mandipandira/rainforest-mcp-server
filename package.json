@@ -1,0 +1,44 @@
+{
+  "name": "@kratoncode/rainforest-mcp-server",
+  "version": "1.0.2",
+  "description": "Official thin Model Context Protocol (MCP) client & Streamable HTTP bridge for RainForest Verified Global News, Live Remote Jobs, Forest Chat AI Agents, and Programmatic Ad Slots.",
+  "type": "module",
+  "bin": {
+    "rainforest-mcp": "./index.mjs"
+  },
+  "main": "index.mjs",
+  "files": [
+    "index.mjs",
+    "README.md",
+    "LICENSE",
+    "server.json",
+    "examples/"
+  ],
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "ai-agents",
+    "claude",
+    "cursor",
+    "n8n",
+    "langchain",
+    "langgraph",
+    "news-api",
+    "jobs-api",
+    "rainforest",
+    "kratoncode"
+  ],
+  "homepage": "https://rainforest.kratoncode.com/developers",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Mandipandira/rainforest-mcp-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Mandipandira/rainforest-mcp-server/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,97 @@
+{
+  "name": "RainForest Live Verified News & Remote Jobs AI Briefing (MCP / REST)",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 6
+            }
+          ]
+        }
+      },
+      "id": "rf-schedule-trigger",
+      "name": "Every 6 Hours",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [220, 300]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.rainforest.kratoncode.com/api/v1/agent/news/?mode=breaking&limit=5",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.RAINFOREST_API_KEY}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "rf-fetch-news",
+      "name": "Fetch Verified Breaking News",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 200]
+    },
+    {
+      "parameters": {
+        "method": "GET",
+        "url": "https://api.rainforest.kratoncode.com/api/v1/agent/jobs/?work_mode=Remote&limit=5",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "Bearer {{$env.RAINFOREST_API_KEY}}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "rf-fetch-jobs",
+      "name": "Fetch Verified Remote Jobs",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 400]
+    },
+    {
+      "parameters": {
+        "mode": "combine",
+        "combinationMode": "multiplex",
+        "options": {}
+      },
+      "id": "rf-merge-briefing",
+      "name": "Combine News & Jobs Digest",
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3,
+      "position": [760, 300]
+    }
+  ],
+  "connections": {
+    "Every 6 Hours": {
+      "main": [
+        [
+          { "node": "Fetch Verified Breaking News", "type": "main", "index": 0 },
+          { "node": "Fetch Verified Remote Jobs", "type": "main", "index": 0 }
+        ]
+      ]
+    },
+    "Fetch Verified Breaking News": {
+      "main": [[{ "node": "Combine News & Jobs Digest", "type": "main", "index": 0 }]]
+    },
+    "Fetch Verified Remote Jobs": {
+      "main": [[{ "node": "Combine News & Jobs Digest", "type": "main", "index": 1 }]]
+    }
+  },
+  "active": false,
+  "settings": { "executionOrder": "v1" },
+  "meta": {
+    "notes": "Get your free Sandbox key (100 req/day) or upgrade to Builder ($49/mo) / Company ($149/mo) / Enterprise ($399/mo) at https://rainforest.kratoncode.com/developers"
+  }
+}

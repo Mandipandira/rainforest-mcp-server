@@ -1,0 +1,26 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.kratoncode.rainforest/agent-exchange",
+  "title": "RainForest News, Verified Jobs & Forest Chat MCP Server",
+  "description": "Ad-free MCP server for thousands of verified global news articles, remote jobs & Forest Chat AI.",
+  "version": "1.0.2",
+  "websiteUrl": "https://rainforest.kratoncode.com/developers",
+  "repository": {
+    "url": "https://github.com/Mandipandira/rainforest-mcp-server",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://rainforest.kratoncode.com/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer rf_agent_live_... API key from https://rainforest.kratoncode.com/developers (Free Sandbox available)",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
